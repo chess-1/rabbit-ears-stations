@@ -16,7 +16,7 @@ function address(s) {
   return host + (port ? ':' + port : '');
 }
 function code(s) { s = clean(s, 40).toUpperCase().replace(/[^0-9A-Z]/g, ''); if (!s) return ''; if (!/^[0-9A-HJKMNP-TV-Z]{12}$/.test(s)) throw new Bad('The Security code is 12 letters and numbers, like ABCD-EFGH-JKMN. It is in Rabbit Ears, under Accounts. You can also leave it empty.'); return s.match(/.{4}/g).join('-'); }
-const adult = (s) => { s = clean(s, 20); if (!/^(no|yes, 18\+)$/i.test(s)) throw new Bad('Say whether your station is for adults only.'); return /^y/i.test(s) ? 'yes' : 'no'; };
+const adult = (s) => { s = clean(s, 80); const m = /^- \[([ x])\] This station contains adult/i.exec(s); if (!m) throw new Bad('The adult content box is missing. Fill in the form again.'); return m[1] === ' ' ? 'no' : 'yes'; };
 function entry(f) { const name = words(f.name, 40, 'name'), description = words(f.description, 200, 'description'); if (name.length < 2) throw new Bad('Give your station a name.'); if (description.length < 3) throw new Bad('Say in a few words what is on your station.'); return { name, address: address(f.address), description, code: code(f.code), adult: adult(f.adult) }; }
 
 const cell = (s) => /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
