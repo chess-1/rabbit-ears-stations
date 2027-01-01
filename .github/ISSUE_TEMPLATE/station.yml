@@ -7,7 +7,7 @@ body:
       value: |
         Fill this in and press **Create**. It goes on the list once it is approved.
 
-        **What you write here is public as soon as you press Create, also if it is not approved.** An IP address shows roughly where you live, so a web name is better if you have one. People still need a login from you to watch.
+        **What you write here is public as soon as you press Create, even if it is not approved.** Anyone can find your home's IP address from what you list here, even if you use a web name. It shows roughly where you live. People still need a login from you to watch.
   - type: input
     id: name
     attributes: { label: Station name, placeholder: Lake TV }
@@ -29,7 +29,7 @@ body:
         - { label: "This station contains adult content (18+)" }
   - type: input
     id: code
-    attributes: { label: Security code, description: "If you like. It is in Rabbit Ears, under Accounts", placeholder: ABCD-EFGH-JKMN }
+    attributes: { label: Security code, description: "If you like. It is in Rabbit Ears, in Server settings under Public access", placeholder: ABCD-EFGH-JKMN }
   - type: textarea
     id: logo
     attributes: { label: Logo, description: "If you like. Drag a PNG or JPEG picture in here, smaller than 2 MB" }
