@@ -1,6 +1,6 @@
 'use strict';
 // The rules for a line in the list: what is allowed in, and how it is written. Lines are only ever added.
-const HEAD = 'name,address,description,logo,code,added';
+const HEAD = 'name,address,description,logo,code,adult,added';
 class Bad extends Error {}
 const clean = (s, max) => String(s || '').normalize('NFC').replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 const words = (s, max, what) => { s = clean(s, max); if (/https?:|www\.|discord\.gg|\/\/|@everyone|@here|<[@#]/i.test(s)) throw new Bad(`Leave links and mentions out of the ${what}.`); return s.replace(/^[=+\-@\s]+/, ''); };      // a spreadsheet takes a line that starts with = as a formula
@@ -16,10 +16,11 @@ function address(s) {
   return host + (port ? ':' + port : '');
 }
 function code(s) { s = clean(s, 40).toUpperCase().replace(/[^0-9A-Z]/g, ''); if (!s) return ''; if (!/^[0-9A-HJKMNP-TV-Z]{12}$/.test(s)) throw new Bad('The Security code is 12 letters and numbers, like ABCD-EFGH-JKMN. It is in Rabbit Ears, under Accounts. You can also leave it empty.'); return s.match(/.{4}/g).join('-'); }
-function entry(f) { const name = words(f.name, 40, 'name'), description = words(f.description, 200, 'description'); if (name.length < 2) throw new Bad('Give your station a name.'); if (description.length < 3) throw new Bad('Say in a few words what is on your station.'); return { name, address: address(f.address), description, code: code(f.code) }; }
+const adult = (s) => { s = clean(s, 20); if (!/^(no|yes, 18\+)$/i.test(s)) throw new Bad('Say whether your station is for adults only.'); return /^y/i.test(s) ? 'yes' : 'no'; };
+function entry(f) { const name = words(f.name, 40, 'name'), description = words(f.description, 200, 'description'); if (name.length < 2) throw new Bad('Give your station a name.'); if (description.length < 3) throw new Bad('Say in a few words what is on your station.'); return { name, address: address(f.address), description, code: code(f.code), adult: adult(f.adult) }; }
 
 const cell = (s) => /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-const line = (e) => [e.name, e.address, e.description, e.logo || '', e.code || '', e.added].map(cell).join(',');
+const line = (e) => [e.name, e.address, e.description, e.logo || '', e.code || '', e.adult, e.added].map(cell).join(',');
 function read(text) { const rows = []; let row = [], c = '', q = false; text = text.replace(/^\ufeff/, ''); for (let i = 0; i < text.length; i++) { const x = text[i]; if (q) { if (x === '"') { if (text[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += x; } else if (x === '"') q = true; else if (x === ',') { row.push(c); c = ''; } else if (x === '\n') { row.push(c.replace(/\r$/, '')); rows.push(row); row = []; c = ''; } else c += x; } if (c || row.length) { row.push(c); rows.push(row); } const [h = [], ...r] = rows; return r.filter((x) => x.some(Boolean)).map((x) => Object.fromEntries(h.map((k, i) => [k, x[i] || '']))); }
 const same = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 function fresh(e, text) { for (const x of read(text)) { if (x.address.toLowerCase() === e.address) throw new Bad('That address is already on the list. To change a station, ask in the Discord server.'); if (same(x.name) && same(x.name) === same(e.name)) throw new Bad('There is already a station with that name.'); } }
