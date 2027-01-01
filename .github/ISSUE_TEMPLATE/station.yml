@@ -20,10 +20,13 @@ body:
     id: description
     attributes: { label: "What is on?", description: Up to 200 letters, placeholder: Old movies and the view from the dock }
     validations: { required: true }
-  - type: dropdown
+  - type: checkboxes
     id: adult
-    attributes: { label: "Is it for adults only (18+)?", description: The list shows 18+ beside its name, options: ["No", "Yes, 18+"] }
-    validations: { required: true }
+    attributes:
+      label: Adult content
+      description: Adult stations are welcome. The list shows 18+ beside the name
+      options:
+        - { label: "This station contains adult content (18+)" }
   - type: input
     id: code
     attributes: { label: Security code, description: "If you like. It is in Rabbit Ears, under Accounts", placeholder: ABCD-EFGH-JKMN }
