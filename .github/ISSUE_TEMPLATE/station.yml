@@ -20,6 +20,10 @@ body:
     id: description
     attributes: { label: "What is on?", description: Up to 200 letters, placeholder: Old movies and the view from the dock }
     validations: { required: true }
+  - type: dropdown
+    id: adult
+    attributes: { label: "Is it for adults only (18+)?", description: The list shows 18+ beside its name, options: ["No", "Yes, 18+"] }
+    validations: { required: true }
   - type: input
     id: code
     attributes: { label: Security code, description: "If you like. It is in Rabbit Ears, under Accounts", placeholder: ABCD-EFGH-JKMN }
@@ -32,4 +36,5 @@ body:
       label: Before you send it
       options:
         - { label: "This station is mine, and its address can be public", required: true }
-        - { label: "It has nothing on it that is only for adults", required: true }
+        - { label: "The name, description and logo are fine for anyone to see, also if the station is 18+", required: true }
+        - { label: "Nothing on it is illegal, and everyone in anything 18+ is an adult who agreed to it", required: true }
