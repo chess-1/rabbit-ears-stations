@@ -1,6 +1,6 @@
 # Rabbit Ears public stations
 
-Home TV stations that people share with [Rabbit Ears](https://github.com/chess-1/rabbit-ears). The list is [`stations.csv`](stations.csv), and the apps read it from here.
+Home TV stations that people share with [Rabbit Ears](https://github.com/chess-1/rabbit-ears). The list is [`stations.csv`](stations.csv), for the apps to read.
 
 | Column | What it is |
 | --- | --- |
@@ -11,6 +11,14 @@ Home TV stations that people share with [Rabbit Ears](https://github.com/chess-1
 | `code` | The station's Security code, if given. An app can use it to check that it has reached the right station |
 | `added` | The day it was added |
 
-**To add yours**, use the form in the Rabbit Ears Discord server. Each station is looked at before it goes on. The form can only add: it can't change or remove a station. To change yours or take it off, ask there.
+## Add your station
+
+**[Fill in the form](https://github.com/chess-1/rabbit-ears-stations/issues/new?template=station.yml)**. You need a free GitHub account. Each station is looked at before it goes on.
+
+What you write in the form is public right away, also if the station is not approved. An IP address shows roughly where you live.
+
+## Change or remove a station
+
+The form can only add. To change yours or take it off, answer in the form you sent in, or ask in the Discord server.
 
 Each station is run by its owner, who decides who can watch. No video is kept here.
