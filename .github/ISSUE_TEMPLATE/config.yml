@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Change or remove a station
+    url: https://github.com/chess-1/rabbit-ears-stations#change-or-remove-a-station
+    about: The form can only add. To change yours or take it off, see here.

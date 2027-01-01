@@ -1,0 +1,35 @@
+name: Add your station
+description: Put your TV station on the public Rabbit Ears list
+title: "New station"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill this in and press **Create**. It goes on the list once it is approved.
+
+        **What you write here is public as soon as you press Create, also if it is not approved.** An IP address shows roughly where you live, so a web name is better if you have one. People still need a login from you to watch.
+  - type: input
+    id: name
+    attributes: { label: Station name, placeholder: Lake TV }
+    validations: { required: true }
+  - type: input
+    id: address
+    attributes: { label: Address, description: "Your public web name or IP, and the port", placeholder: "tv.yourname.com:9443" }
+    validations: { required: true }
+  - type: input
+    id: description
+    attributes: { label: "What is on?", description: Up to 200 letters, placeholder: Old movies and the view from the dock }
+    validations: { required: true }
+  - type: input
+    id: code
+    attributes: { label: Security code, description: "If you like. It is in Rabbit Ears, under Accounts", placeholder: ABCD-EFGH-JKMN }
+  - type: textarea
+    id: logo
+    attributes: { label: Logo, description: "If you like. Drag a PNG or JPEG picture in here, smaller than 2 MB" }
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Before you send it
+      options:
+        - { label: "This station is mine, and its address can be public", required: true }
+        - { label: "It has nothing on it that is only for adults", required: true }
