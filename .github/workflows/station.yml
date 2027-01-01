@@ -1,0 +1,22 @@
+name: Stations
+# Checks each new station, and adds one line to stations.csv when the owner answers "approve". It never runs anything that someone sent in
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  station:
+    if: ${{ !github.event.issue.pull_request && github.event.issue.state == 'open' && (github.event_name == 'issues' || github.event.comment.user.login == github.repository_owner) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node robot/add.js
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
