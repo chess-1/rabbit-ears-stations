@@ -9,7 +9,7 @@ Home TV stations that people share with [Rabbit Ears](https://github.com/chess-1
 | `description` | What is on |
 | `logo` | A picture in this project, if there is one |
 | `code` | The station's Security code, if given. An app can use it to check that it has reached the right station |
-| `adult` | `yes` if the station is for adults only (18+), otherwise `no` |
+| `adult` | `yes` if the station contains adult content (18+), otherwise `no` |
 | `added` | The day it was added |
 
 ## Add your station
